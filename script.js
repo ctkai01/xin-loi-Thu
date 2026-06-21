@@ -8,6 +8,9 @@ const catImg = document.querySelector(".cat-img");
 
 const MAX_IMAGES = 5;
 
+const TELEGRAM_BOT_TOKEN = "8874431555:AAERNvN4boeuc7OdkangQemUzMeFIzRKE68";
+const TELEGRAM_CHAT_ID = "1663825293";
+
 let play = true;
 let noCount = 0;
 
@@ -30,6 +33,15 @@ function handleYesClick() {
   titleElement.innerHTML = "Anh hứa hongg làm Thu buồn nữa đouuu :3";
   buttonsContainer.classList.add("hidden");
   changeImage("yes");
+  notifyTelegram("Thu đã bấm Em chấp nhận 🎉");
+}
+
+function notifyTelegram(text) {
+  fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
+  }).catch((err) => console.error("Telegram notify failed:", err));
 }
 
 function resizeYesButton() {
