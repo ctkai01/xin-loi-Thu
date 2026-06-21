@@ -30,7 +30,7 @@ noButton.addEventListener("click", function () {
 });
 
 function handleYesClick() {
-  titleElement.innerHTML = "Anh hứa hongg làm Thu buồn nữa đouuu :3";
+  titleElement.innerHTML = "Anh hứa hongg làm Thu buồn nữa đouuu :3, Anh đang đợi dưới nhà rôi em ạ";
   buttonsContainer.classList.add("hidden");
   changeImage("yes");
   notifyTelegram("Thu đã bấm Em chấp nhận 🎉");
